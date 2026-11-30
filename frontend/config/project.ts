@@ -1,0 +1,25 @@
+export const project = {
+  name: "WorkbookPDF",
+  tagline: "Personalized language practice workbooks ready to print.",
+  description: "An independent educational workbook MVP for level-based grammar and vocabulary exercises, configurable topics, answer keys, and downloadable PDF packs.",
+  entity: "Workbook",
+  plural: "Workbooks",
+  statuses: ["draft", "generating", "review", "ready", "published"],
+  defaultStatus: "draft",
+  actions: [
+    { key: "generate", label: "Generate", status: "generating" },
+    { key: "submit_review", label: "Submit for review", status: "review" },
+    { key: "approve", label: "Approve", status: "ready" },
+    { key: "publish", label: "Publish", status: "published" },
+  ],
+  fields: [
+    { key: "language", label: "Target language", type: "text" },
+    { key: "level", label: "Learner level", type: "text" },
+    { key: "topic", label: "Topic", type: "text" },
+    { key: "exerciseCount", label: "Exercise count", type: "number" },
+    { key: "answerKey", label: "Answer key included", type: "text" },
+    { key: "printFormat", label: "Print format", type: "text" },
+  ],
+  children: ["Units", "Exercises", "Illustrations", "Answer keys", "PDF exports"],
+  delegate: "workbook",
+} as const;
